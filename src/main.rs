@@ -14,24 +14,34 @@ fn main() {
    /   | ____  / ____/ |__ \\ / __ \\__ \\ / ___/
   / /| |/ __ \\/ /      __/ // / / /_/ // __ \\
  / ___ / /_/ / /___   / __// /_/ / __// /_/ /
-/_/  |_\\____/\\____/  /____/\\____/____/\\____/\n\n\n");
+/_/  |_\\____/\\____/  /____/\\____/____/\\____/\n\n");
 
-    run_day(1, linewise_parser(parse_int), day01::day01);
+    run_day(1, linewise_parser(parse_int), day01::day01, Some(day01::day01_part2));
 }
 
-fn run_day<T, U: Display>(day: u8, parser: impl Fn(&str) -> T, solution: fn (T) -> U) {
+fn run_day<T, U: Display>(day: u8, parser: impl Fn(&str) -> T, solution: fn (T) -> U, solution2: Option<fn (T) -> U>) {
     let day = day.to_string().pad(2, '0', Alignment::Right, false);
 
-    run_day_part(&day, "sample", &parser, solution);
-    run_day_part(&day, "part 1", &parser, solution);
+    run_day_part(&day, "sample", "sample", &parser, solution);
+    run_day_part(&day, "part 1", "input", &parser, solution);
+
+    if solution2.is_some() {
+        run_day_part(&day, "part 2", "input", &parser, solution2.unwrap());
+    }
 
     print!("\n-----------------------");
 }
 
-fn run_day_part<T, U: Display>(day: &str, part: &str, parser: impl Fn(&str) -> T, solution: fn (T) -> U) -> U {
-    let file_path = get_file_path(&day, part);
+fn get_input<T>(day: &str, file: &str, parser: impl Fn(&str) -> T) -> T {
+    let file_path = get_file_path(&day, file);
     let raw_input = fs::read_to_string(file_path).unwrap();
     let input = parser(&raw_input);
+
+    return input;
+}
+
+fn run_day_part<T, U: Display>(day: &str, part: &str, file: &str, parser: impl Fn(&str) -> T, solution: fn (T) -> U) -> U {
+    let input = get_input(day, file, parser);
     let output = solution(input);
 
     print!("Day {day}, {part}  ->  ");
