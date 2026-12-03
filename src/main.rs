@@ -4,10 +4,11 @@ use std::fmt::Display;
 use std::fs;
 use std::path::PathBuf;
 use pad::{Alignment, PadStr};
-use crate::parser::{linewise_parser, parse_int};
+use crate::parser::{linewise_parser, parse_chars, parse_int};
 
 mod parser;
 mod day01;
+mod day02;
 
 fn main() {
     println!("\n    ___         ______  ___   ____ ___   _____
@@ -17,6 +18,7 @@ fn main() {
 /_/  |_\\____/\\____/  /____/\\____/____/\\____/\n\n");
 
     run_day(1, linewise_parser(parse_int), day01::day01, Some(day01::day01_part2));
+    run_day(2, parse_chars, day02::day02, None);
 }
 
 fn run_day<T, U: Display>(day: u8, parser: impl Fn(&str) -> T, solution: fn (T) -> U, solution2: Option<fn (T) -> U>) {
@@ -29,7 +31,7 @@ fn run_day<T, U: Display>(day: u8, parser: impl Fn(&str) -> T, solution: fn (T) 
         run_day_part(&day, "part 2", "input", &parser, solution2.unwrap());
     }
 
-    print!("\n-----------------------");
+    println!("\n-----------------------");
 }
 
 fn get_input<T>(day: &str, file: &str, parser: impl Fn(&str) -> T) -> T {
