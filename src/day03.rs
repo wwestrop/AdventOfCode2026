@@ -38,5 +38,7 @@ fn are_corners_set(input: &Grid, nw_corner: &Point, se_corner: &Point) -> bool {
     let sw_corner = Point::new(nw_corner.x(), se_corner.y());
 
     return input[&ne_corner] == '#'
-        && input[&sw_corner] == '#';
+        && input[&sw_corner] == '#'
+        && input[&se_corner] == '#'
+        && input[&nw_corner] == '#';
 }
