@@ -5,10 +5,14 @@ use std::fs;
 use std::path::PathBuf;
 use pad::{Alignment, PadStr};
 use crate::parser::{linewise_parser, parse_chars, parse_int};
+use crate::util::grid::Grid;
 
 mod parser;
 mod day01;
 mod day02;
+mod day03;
+mod util;
+
 
 fn main() {
     println!("\n    ___         ______  ___   ____ ___   _____
@@ -19,6 +23,7 @@ fn main() {
 
     run_day(1, linewise_parser(parse_int), day01::day01, Some(day01::day01_part2));
     run_day(2, parse_chars, day02::day02, None);
+    run_day(3, Grid::parse, day03::day03, None);
 }
 
 fn run_day<T, U: Display>(day: u8, parser: impl Fn(&str) -> T, solution: fn (T) -> U, solution2: Option<fn (T) -> U>) {
