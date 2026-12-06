@@ -12,7 +12,7 @@ mod day01;
 mod day02;
 mod day03;
 mod util;
-
+mod day04;
 mod day05;
 
 fn main() {
@@ -25,6 +25,7 @@ fn main() {
     run_day(1, linewise_parser(parse_int), day01::day01, Some(day01::day01_part2));
     run_day(2, parse_chars, day02::day02, None);
     run_day(3, Grid::parse, day03::day03, None);
+    run_day(4, linewise_parser(|s| s.to_string()), day04::day04, None);     // TODO to_string() is duplicating up the memory
     run_day(5, day05::parse_microwave_buttons, day05::day05, None);
 }
 
