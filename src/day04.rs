@@ -11,6 +11,12 @@ pub fn day04(input: Vec<String>) -> u16 {
     return acc;
 }
 
+pub fn day04_part2(input: Vec<String>) -> u16 {
+    let s = input.join("");
+
+    return get_shortest_repeatable_instruction(&s).len() as u16;
+}
+
 fn get_shortest_repeatable_instruction(barcode: &str) -> String {
     for i in 0..barcode.len() - 1 {
         let prefix = barcode.substring(0, i + 1);

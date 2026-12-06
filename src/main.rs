@@ -26,7 +26,7 @@ fn main() {
     run_day(1, linewise_parser(parse_int), day01::day01, Some(day01::day01_part2));
     run_day(2, parse_chars, day02::day02, None);
     run_day(3, Grid::parse, day03::day03, None);
-    run_day(4, linewise_parser(|s| s.to_string()), day04::day04, None);     // TODO to_string() is duplicating up the memory
+    run_day(4, linewise_parser(|s| s.to_string()), day04::day04, Some(day04::day04_part2));     // TODO to_string() is duplicating up the memory
     run_day(5, day05::parse_microwave_buttons, day05::day05, None);
     run_day(6, linewise_parser(day06::parse_graph_edges), day06::day06, None);
 }
@@ -44,9 +44,15 @@ fn run_day<T, U: Display>(day: u8, parser: impl Fn(&str) -> T, solution: fn (T) 
     println!("\n-----------------------");
 }
 
+// TODO raw_input is String, but I return &str - how does this not get free'd
 fn get_input<T>(day: &str, file: &str, parser: impl Fn(&str) -> T) -> T {
     let file_path = get_file_path(&day, file);
     let raw_input = fs::read_to_string(file_path).unwrap();
+
+    if raw_input.trim().ends_with("min") {
+        panic!("You have copied the reading time overlay into your puzzle input");        // This catches me out once or twice every year
+    }
+
     let input = parser(&raw_input);
 
     return input;
