@@ -16,6 +16,7 @@ mod day04;
 mod day05;
 mod day06;
 mod day07;
+mod day08;
 
 fn main() {
     println!("\n    ___         ______  ___   ____ ___   _____
@@ -31,6 +32,7 @@ fn main() {
     run_day(5, day05::parse_microwave_buttons, day05::day05, None);
     run_day(6, linewise_parser(day06::parse_graph_edges), day06::day06, None);
     run_day(7, linewise_parser(day07::parse_instruction), day07::day07, None);
+    run_day(8, day08::parse_input, day08::day08, None);
 }
 
 fn run_day<T, U: Display>(day: u8, parser: impl Fn(&str) -> T, solution: fn (T) -> U, solution2: Option<fn (T) -> U>) {
